@@ -1,0 +1,105 @@
+import React, { useState } from 'react';
+import {
+  ListChecks, Award, MinusCircle, Timer, PlayCircle, Info,
+  UserRound, Hash, GraduationCap, LayoutGrid,
+} from 'lucide-react';
+import { examMeta, sections } from '../data/examData.js';
+
+export default function HomeScreen({ candidate, setCandidate, onStart, onShowInstructions }) {
+  const [touched, setTouched] = useState(false);
+  const isValid = candidate.name.trim().length > 0 && candidate.roll.trim().length > 0;
+
+  const handleStart = () => {
+    if (!isValid) {
+      setTouched(true);
+      return;
+    }
+    onStart();
+  };
+
+  const metaCards = [
+    { icon: ListChecks, label: 'Total Questions', value: examMeta.totalQuestions },
+    { icon: Award, label: 'Total Marks', value: examMeta.totalMarks },
+    { icon: MinusCircle, label: 'Negative Marking', value: `-${examMeta.negativeMarking} / wrong` },
+    { icon: Timer, label: 'Total Time', value: `${examMeta.totalTimeMinutes} Minutes` },
+  ];
+
+  return (
+    <main className="home-shell">
+      <div className="home-grid">
+        <section className="exam-card">
+          <div className="exam-card-header">
+            <span className="eyebrow"><GraduationCap size={16} /> Competitive Examination Mock Test</span>
+            <h1>{examMeta.examName}</h1>
+            <p className="exam-sub">
+              A full-length, timed mock test replicating the WBCS / UPSC / SSC preliminary exam pattern —
+              8 subjects, {examMeta.totalQuestions} questions, real-time palette tracking and instant results.
+            </p>
+          </div>
+
+          <div className="candidate-form">
+            <label className="field">
+              <span><UserRound size={15} /> Candidate Name</span>
+              <input
+                type="text"
+                placeholder="Enter your full name"
+                value={candidate.name}
+                onChange={(e) => setCandidate({ ...candidate, name: e.target.value })}
+              />
+              {touched && !candidate.name.trim() && <em className="field-error">Name is required</em>}
+            </label>
+            <label className="field">
+              <span><Hash size={15} /> Roll Number</span>
+              <input
+                type="text"
+                placeholder="Enter your roll number"
+                value={candidate.roll}
+                onChange={(e) => setCandidate({ ...candidate, roll: e.target.value })}
+              />
+              {touched && !candidate.roll.trim() && <em className="field-error">Roll number is required</em>}
+            </label>
+          </div>
+
+          <div className="meta-grid">
+            {metaCards.map(({ icon: Icon, label, value }) => (
+              <div className="meta-card" key={label}>
+                <Icon size={20} />
+                <span>{label}</span>
+                <strong>{value}</strong>
+              </div>
+            ))}
+          </div>
+
+          <div className="home-actions">
+            <button className="btn primary lg" onClick={handleStart}>
+              <PlayCircle size={20} /> Start Test
+            </button>
+            <button className="btn secondary lg" onClick={onShowInstructions}>
+              <Info size={20} /> Instructions
+            </button>
+          </div>
+        </section>
+
+        <aside className="section-card">
+          <div className="section-card-title">
+            <LayoutGrid size={18} />
+            <h2>Question Distribution</h2>
+          </div>
+          <ul className="section-list">
+            {sections.map((s, i) => (
+              <li key={s.id}>
+                <span className="section-index">{i + 1}</span>
+                <span className="section-name">{s.name}</span>
+                <span className="section-count">15 Q</span>
+              </li>
+            ))}
+          </ul>
+          <div className="section-total">
+            <span>Total</span>
+            <strong>{examMeta.totalQuestions} Questions · {examMeta.totalMarks} Marks</strong>
+          </div>
+        </aside>
+      </div>
+    </main>
+  );
+}
