@@ -2,7 +2,7 @@ import React from 'react';
 import {
   Clock, LayoutGrid, ChevronLeft, ChevronRight, Bookmark, Eraser, Send,
 } from 'lucide-react';
-import { examMeta, questionBank } from '../data/examData.js';
+import { examMeta } from '../data/examData.js';
 import QuestionPalette, { getStatus } from './QuestionPalette.jsx';
 
 function formatTime(totalSeconds) {
@@ -12,11 +12,11 @@ function formatTime(totalSeconds) {
 }
 
 export default function TestScreen({
-  candidate, currentIndex, setCurrentIndex, answers, setAnswers,
+  candidate, questions, currentIndex, setCurrentIndex, answers, setAnswers,
   visited, marked, setMarked, timeLeft, onSubmit, paletteOpen, setPaletteOpen,
 }) {
-  const question = questionBank[currentIndex];
-  const total = questionBank.length;
+  const question = questions[currentIndex];
+  const total = questions.length;
   const answeredCount = Object.keys(answers).length;
   const progressPct = Math.round(((currentIndex + 1) / total) * 100);
   const isLow = timeLeft <= 5 * 60;
@@ -80,6 +80,7 @@ export default function TestScreen({
       <div className="test-body">
         <QuestionPalette
           candidate={candidate}
+          questions={questions}
           answers={answers}
           visited={visited}
           marked={marked}

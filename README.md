@@ -6,10 +6,11 @@ live question palette, and a detailed result & review screen.
 
 ## Features
 
+- Two selectable full-length papers: **Mock Test 1** (Moderate to Difficult) and **Mock Test 2** (Easy to Moderate)
 - Candidate details capture (name & roll number) before starting
-- Home screen with exam meta (questions, marks, negative marking, duration) and an instructions modal
+- Home screen with a test picker, exam meta (questions, marks, negative marking, duration) and an instructions modal
 - 90-minute countdown timer with auto-submit on expiry
-- 120 questions across 8 subjects (15 questions each)
+- 120 questions across 8 subjects (15 questions each) per paper
 - Question palette (1–120) with live status colours: Not Visited, Not Answered, Answered, Marked for Review, Answered & Marked
 - Save & Next, Mark for Review & Next, Clear Response, and direct navigation via the palette
 - Auto-scoring with negative marking, section-wise performance breakdown, and full answer review
@@ -60,19 +61,27 @@ npm run build
 
 ```text
 src/
-  data/examData.js       Exam meta, section list, and the 120-question bank
-  utils/scoring.js        Scoring & section-wise breakdown logic
+  data/examData.js       Exam meta, section list, and both 120-question mock test papers
+  utils/scoring.js        Scoring & section-wise breakdown logic (test-agnostic)
   components/
-    HomeScreen.jsx         Candidate form, exam meta, start/instructions
+    HomeScreen.jsx         Candidate form, mock test picker, exam meta, start/instructions
     InstructionsModal.jsx  Rules & palette colour legend
     TestScreen.jsx         Timer, question view, controls
     QuestionPalette.jsx    Sidebar palette (1-120) with status tracking
     ResultScreen.jsx        Score summary, section breakdown, answer review
-  App.jsx                 Screen routing & test state/timer
+  App.jsx                 Screen routing, selected test, and test state/timer
   main.jsx                App bootstrap
 ```
 
+## Adding More Papers
+
+`src/data/examData.js` exports a `mockTests` array — each entry has an `id`, `title`,
+`difficulty`, `examName`, `description`, and a `questions` array built via
+`buildQuestions(raw)`. Add a new `raw*` question set (15 per section, matching
+`sections`) and push another entry onto `mockTests` to add a new paper; it will
+automatically appear in the home screen's test picker.
+
 ## Next Upgrade
 
-Swap the static question bank in `src/data/examData.js` for a full WBCS PYQ and
+Swap the static question banks in `src/data/examData.js` for a full WBCS PYQ and
 current-affairs question database (JSON/API-backed) for real exam preparation.

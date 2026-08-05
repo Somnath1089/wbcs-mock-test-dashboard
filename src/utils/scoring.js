@@ -1,6 +1,6 @@
-import { examMeta, sections, questionBank } from '../data/examData.js';
+import { examMeta, sections } from '../data/examData.js';
 
-export function calculateResult(answers) {
+export function calculateResult(answers, questions) {
   let correct = 0;
   let wrong = 0;
   let unattempted = 0;
@@ -9,7 +9,7 @@ export function calculateResult(answers) {
     sections.map((s) => [s.id, { name: s.name, correct: 0, wrong: 0, unattempted: 0, total: 0 }])
   );
 
-  questionBank.forEach((q) => {
+  questions.forEach((q) => {
     const bucket = bySection[q.sectionId];
     bucket.total += 1;
     const given = answers[q.id];

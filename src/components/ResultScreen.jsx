@@ -2,12 +2,12 @@ import React, { useState } from 'react';
 import {
   Trophy, CheckCircle2, XCircle, MinusCircle, Target, RefreshCcw, ListChecks, ChevronDown,
 } from 'lucide-react';
-import { examMeta, questionBank } from '../data/examData.js';
+import { examMeta } from '../data/examData.js';
 import { calculateResult } from '../utils/scoring.js';
 
-export default function ResultScreen({ candidate, answers, onRestart }) {
+export default function ResultScreen({ candidate, testTitle, questions, answers, onRestart }) {
   const [showReview, setShowReview] = useState(false);
-  const result = calculateResult(answers);
+  const result = calculateResult(answers, questions);
 
   const stats = [
     { icon: Trophy, label: 'Final Score', value: `${result.score} / ${examMeta.totalMarks}`, tone: 'primary' },
@@ -21,7 +21,7 @@ export default function ResultScreen({ candidate, answers, onRestart }) {
     <main className="result-shell">
       <section className="result-hero">
         <div>
-          <span className="eyebrow">Test Completed</span>
+          <span className="eyebrow">{testTitle} · Completed</span>
           <h1>Result Summary</h1>
           <p>{candidate.name || 'Candidate'} · Roll No. {candidate.roll || '—'}</p>
         </div>
@@ -74,7 +74,7 @@ export default function ResultScreen({ candidate, answers, onRestart }) {
 
         {showReview && (
           <div className="review-list">
-            {questionBank.map((q, idx) => {
+            {questions.map((q, idx) => {
               const given = answers[q.id];
               const isCorrect = given === q.answer;
               return (

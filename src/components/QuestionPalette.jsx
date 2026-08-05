@@ -1,6 +1,6 @@
 import React from 'react';
 import { UserRound, Hash, X } from 'lucide-react';
-import { sections, questionBank } from '../data/examData.js';
+import { sections } from '../data/examData.js';
 
 export function getStatus(id, answers, visited, marked) {
   const isAnswered = Boolean(answers[id]);
@@ -14,10 +14,10 @@ export function getStatus(id, answers, visited, marked) {
 }
 
 export default function QuestionPalette({
-  candidate, answers, visited, marked, currentId, onJump, open, onClose,
+  candidate, questions, answers, visited, marked, currentId, onJump, open, onClose,
 }) {
   const counts = { 'not-visited': 0, 'not-answered': 0, answered: 0, marked: 0, 'answered-marked': 0 };
-  questionBank.forEach((q) => {
+  questions.forEach((q) => {
     counts[getStatus(q.id, answers, visited, marked)] += 1;
   });
   const answeredTotal = counts.answered + counts['answered-marked'];
@@ -50,10 +50,10 @@ export default function QuestionPalette({
             <div className="palette-section" key={section.id}>
               <p className="palette-section-title">{section.name}</p>
               <div className="palette-grid">
-                {questionBank
+                {questions
                   .filter((q) => q.sectionId === section.id)
                   .map((q, idx) => {
-                    const globalIndex = questionBank.findIndex((x) => x.id === q.id);
+                    const globalIndex = questions.findIndex((x) => x.id === q.id);
                     const status = getStatus(q.id, answers, visited, marked);
                     return (
                       <button

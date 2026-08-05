@@ -1,13 +1,16 @@
 import React, { useState } from 'react';
 import {
   ListChecks, Award, MinusCircle, Timer, PlayCircle, Info,
-  UserRound, Hash, GraduationCap, LayoutGrid,
+  UserRound, Hash, GraduationCap, LayoutGrid, CheckCircle2, Gauge,
 } from 'lucide-react';
 import { examMeta, sections } from '../data/examData.js';
 
-export default function HomeScreen({ candidate, setCandidate, onStart, onShowInstructions }) {
+export default function HomeScreen({
+  candidate, setCandidate, mockTests, selectedTestId, setSelectedTestId, onStart, onShowInstructions,
+}) {
   const [touched, setTouched] = useState(false);
   const isValid = candidate.name.trim().length > 0 && candidate.roll.trim().length > 0;
+  const activeTest = mockTests.find((t) => t.id === selectedTestId) || mockTests[0];
 
   const handleStart = () => {
     if (!isValid) {
@@ -30,11 +33,32 @@ export default function HomeScreen({ candidate, setCandidate, onStart, onShowIns
         <section className="exam-card">
           <div className="exam-card-header">
             <span className="eyebrow"><GraduationCap size={16} /> Competitive Examination Mock Test</span>
-            <h1>{examMeta.examName}</h1>
+            <h1>{activeTest.examName}</h1>
             <p className="exam-sub">
               A full-length, timed mock test replicating the WBCS / UPSC / SSC preliminary exam pattern —
               8 subjects, {examMeta.totalQuestions} questions, real-time palette tracking and instant results.
             </p>
+          </div>
+
+          <div className="test-picker">
+            <span className="test-picker-label"><Gauge size={15} /> Choose Your Mock Test</span>
+            <div className="test-picker-grid">
+              {mockTests.map((test) => (
+                <button
+                  key={test.id}
+                  type="button"
+                  className={`test-option ${selectedTestId === test.id ? 'selected' : ''}`}
+                  onClick={() => setSelectedTestId(test.id)}
+                >
+                  <div className="test-option-head">
+                    <span className="test-option-title">{test.title}</span>
+                    {selectedTestId === test.id && <CheckCircle2 size={18} />}
+                  </div>
+                  <span className={`difficulty-badge ${test.id}`}>{test.difficulty}</span>
+                  <p>{test.description}</p>
+                </button>
+              ))}
+            </div>
           </div>
 
           <div className="candidate-form">
