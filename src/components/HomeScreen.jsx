@@ -4,6 +4,9 @@ import {
   UserRound, Hash, GraduationCap, LayoutGrid, CheckCircle2, Gauge,
 } from 'lucide-react';
 import { examMeta, sections } from '../data/examData.js';
+import ParticleField from './ParticleField.jsx';
+import MagneticButton from './MagneticButton.jsx';
+import CountUp from './CountUp.jsx';
 
 const difficultyClass = {
   'Moderate to Difficult': 'difficulty-hard',
@@ -27,19 +30,27 @@ export default function HomeScreen({
   };
 
   const metaCards = [
-    { icon: ListChecks, label: 'Total Questions', value: examMeta.totalQuestions },
-    { icon: Award, label: 'Total Marks', value: examMeta.totalMarks },
-    { icon: MinusCircle, label: 'Negative Marking', value: `-${examMeta.negativeMarking} / wrong` },
-    { icon: Timer, label: 'Total Time', value: `${examMeta.totalTimeMinutes} Minutes` },
+    { icon: ListChecks, label: 'Total Questions', value: examMeta.totalQuestions, numeric: true },
+    { icon: Award, label: 'Total Marks', value: examMeta.totalMarks, numeric: true },
+    { icon: MinusCircle, label: 'Negative Marking', value: `-${examMeta.negativeMarking} / wrong`, numeric: false },
+    { icon: Timer, label: 'Total Time', value: `${examMeta.totalTimeMinutes} Minutes`, numeric: false },
   ];
 
   return (
     <main className="home-shell">
+      <div className="bg-orbs">
+        <div className="bg-orb orb-1" />
+        <div className="bg-orb orb-2" />
+        <div className="bg-orb orb-3" />
+      </div>
+      <div className="bg-grid" />
+      <ParticleField density={65} />
+
       <div className="home-grid">
-        <section className="exam-card">
+        <section className="exam-card glass-card">
           <div className="exam-card-header">
             <span className="eyebrow"><GraduationCap size={16} /> Competitive Examination Mock Test</span>
-            <h1>{activeTest.examName}</h1>
+            <h1>{activeTest.title} <span className="gradient-text">— {activeTest.difficulty}</span></h1>
             <p className="exam-sub">
               A full-length, timed mock test replicating the WBCS / UPSC / SSC preliminary exam pattern —
               8 subjects, {examMeta.totalQuestions} questions, real-time palette tracking and instant results.
@@ -91,26 +102,26 @@ export default function HomeScreen({
           </div>
 
           <div className="meta-grid">
-            {metaCards.map(({ icon: Icon, label, value }) => (
+            {metaCards.map(({ icon: Icon, label, value, numeric }) => (
               <div className="meta-card" key={label}>
                 <Icon size={20} />
                 <span>{label}</span>
-                <strong>{value}</strong>
+                <strong>{numeric ? <CountUp value={value} /> : value}</strong>
               </div>
             ))}
           </div>
 
           <div className="home-actions">
-            <button className="btn primary lg" onClick={handleStart}>
+            <MagneticButton className="primary lg" onClick={handleStart}>
               <PlayCircle size={20} /> Start Test
-            </button>
+            </MagneticButton>
             <button className="btn secondary lg" onClick={onShowInstructions}>
               <Info size={20} /> Instructions
             </button>
           </div>
         </section>
 
-        <aside className="section-card">
+        <aside className="section-card glass-card">
           <div className="section-card-title">
             <LayoutGrid size={18} />
             <h2>Question Distribution</h2>
