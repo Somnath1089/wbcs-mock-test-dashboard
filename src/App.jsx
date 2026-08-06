@@ -23,18 +23,17 @@ export default function App() {
   const [paletteOpen, setPaletteOpen] = useState(false);
 
   const timerRef = useRef(null);
+  const endTimeRef = useRef(null);
 
   useEffect(() => {
     if (screen !== 'test') return undefined;
-    timerRef.current = setInterval(() => {
-      setTimeLeft((prev) => {
-        if (prev <= 1) {
-          clearInterval(timerRef.current);
-          return 0;
-        }
-        return prev - 1;
-      });
-    }, 1000);
+    const tick = () => {
+      const remaining = Math.max(0, Math.round((endTimeRef.current - Date.now()) / 1000));
+      setTimeLeft(remaining);
+      if (remaining === 0) clearInterval(timerRef.current);
+    };
+    tick();
+    timerRef.current = setInterval(tick, 1000);
     return () => clearInterval(timerRef.current);
   }, [screen]);
 
@@ -60,6 +59,7 @@ export default function App() {
     setAnswers({});
     setVisited(new Set());
     setMarked(new Set());
+    endTimeRef.current = Date.now() + TOTAL_SECONDS * 1000;
     setTimeLeft(TOTAL_SECONDS);
     setScreen('test');
   };
