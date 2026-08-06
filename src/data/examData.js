@@ -1,3 +1,12 @@
+import rawTest3 from './tests/test3.js';
+import rawTest4 from './tests/test4.js';
+import rawTest5 from './tests/test5.js';
+import rawTest6 from './tests/test6.js';
+import rawTest7 from './tests/test7.js';
+import rawTest8 from './tests/test8.js';
+import rawTest9 from './tests/test9.js';
+import rawTest10 from './tests/test10.js';
+
 export const examMeta = {
   totalQuestions: 120,
   totalMarks: 120,
@@ -324,5 +333,69 @@ export const mockTests = [
     examName: 'WBCS Preliminary Examination — Mock Test 2 (Easy to Moderate)',
     description: 'Gentler warm-up paper with foundational, easy-to-moderate questions.',
     questions: buildQuestions(rawEasy),
+  },
+  {
+    id: 'test3',
+    title: 'Mock Test 3',
+    difficulty: 'Moderate to Tough',
+    examName: 'WBCS Preliminary Examination — Mock Test 3',
+    description: 'Advanced full-length paper with current affairs from the last 12 months.',
+    questions: buildQuestions(rawTest3),
+  },
+  {
+    id: 'test4',
+    title: 'Mock Test 4',
+    difficulty: 'Moderate to Tough',
+    examName: 'WBCS Preliminary Examination — Mock Test 4',
+    description: 'Advanced full-length paper with current affairs from the last 12 months.',
+    questions: buildQuestions(rawTest4),
+  },
+  {
+    id: 'test5',
+    title: 'Mock Test 5',
+    difficulty: 'Moderate to Tough',
+    examName: 'WBCS Preliminary Examination — Mock Test 5',
+    description: 'Advanced full-length paper with current affairs from the last 12 months.',
+    questions: buildQuestions(rawTest5),
+  },
+  {
+    id: 'test6',
+    title: 'Mock Test 6',
+    difficulty: 'Moderate to Tough',
+    examName: 'WBCS Preliminary Examination — Mock Test 6',
+    description: 'Advanced full-length paper with current affairs from the last 12 months.',
+    questions: buildQuestions(rawTest6),
+  },
+  {
+    id: 'test7',
+    title: 'Mock Test 7',
+    difficulty: 'Moderate to Tough',
+    examName: 'WBCS Preliminary Examination — Mock Test 7',
+    description: 'Advanced full-length paper with current affairs from the last 12 months.',
+    questions: buildQuestions(rawTest7),
+  },
+  {
+    id: 'test8',
+    title: 'Mock Test 8',
+    difficulty: 'Moderate to Tough',
+    examName: 'WBCS Preliminary Examination — Mock Test 8',
+    description: 'Advanced full-length paper with current affairs from the last 12 months.',
+    questions: buildQuestions(rawTest8),
+  },
+  {
+    id: 'test9',
+    title: 'Mock Test 9',
+    difficulty: 'Moderate to Tough',
+    examName: 'WBCS Preliminary Examination — Mock Test 9',
+    description: 'Advanced full-length paper with current affairs from the last 12 months.',
+    questions: buildQuestions(rawTest9),
+  },
+  {
+    id: 'test10',
+    title: 'Mock Test 10',
+    difficulty: 'Moderate to Tough',
+    examName: 'WBCS Preliminary Examination — Mock Test 10',
+    description: 'Advanced full-length paper with current affairs from the last 12 months.',
+    questions: buildQuestions(rawTest10),
   },
 ];

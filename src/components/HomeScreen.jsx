@@ -5,6 +5,12 @@ import {
 } from 'lucide-react';
 import { examMeta, sections } from '../data/examData.js';
 
+const difficultyClass = {
+  'Moderate to Difficult': 'difficulty-hard',
+  'Easy to Moderate': 'difficulty-easy',
+  'Moderate to Tough': 'difficulty-tough',
+};
+
 export default function HomeScreen({
   candidate, setCandidate, mockTests, selectedTestId, setSelectedTestId, onStart, onShowInstructions,
 }) {
@@ -54,7 +60,7 @@ export default function HomeScreen({
                     <span className="test-option-title">{test.title}</span>
                     {selectedTestId === test.id && <CheckCircle2 size={18} />}
                   </div>
-                  <span className={`difficulty-badge ${test.id}`}>{test.difficulty}</span>
+                  <span className={`difficulty-badge ${difficultyClass[test.difficulty] || ''}`}>{test.difficulty}</span>
                   <p>{test.description}</p>
                 </button>
               ))}

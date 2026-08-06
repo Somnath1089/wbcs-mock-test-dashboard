@@ -6,7 +6,7 @@ live question palette, and a detailed result & review screen.
 
 ## Features
 
-- Two selectable full-length papers: **Mock Test 1** (Moderate to Difficult) and **Mock Test 2** (Easy to Moderate)
+- **10 selectable full-length papers**: Mock Test 1 (Moderate to Difficult), Mock Test 2 (Easy to Moderate), and Mock Tests 3–10 (Moderate to Tough, each with Current Affairs drawn from the last ~12 months — CJI/VP/RBI Governor changes, the 2026 West Bengal Assembly election, Padma Awards & Nobel Prizes 2025-26, sports, defence, Union Budget 2026-27, and global rankings)
 - Candidate details capture (name & roll number) before starting
 - Home screen with a test picker, exam meta (questions, marks, negative marking, duration) and an instructions modal
 - 90-minute countdown timer with auto-submit on expiry
@@ -61,7 +61,8 @@ npm run build
 
 ```text
 src/
-  data/examData.js       Exam meta, section list, and both 120-question mock test papers
+  data/examData.js       Exam meta, section list, and the mockTests array (10 papers)
+  data/tests/test3-10.js  Raw question sets for Mock Tests 3-10 (105 core + 15 CA each)
   utils/scoring.js        Scoring & section-wise breakdown logic (test-agnostic)
   components/
     HomeScreen.jsx         Candidate form, mock test picker, exam meta, start/instructions
