@@ -1,0 +1,111 @@
+import React, { useState } from 'react';
+import {
+  Trophy, CheckCircle2, XCircle, MinusCircle, Target, RefreshCcw, ListChecks, ChevronDown,
+} from 'lucide-react';
+import { examMeta } from '../data/examData.js';
+import { calculateResult } from '../utils/scoring.js';
+
+export default function ResultScreen({ candidate, testTitle, questions, answers, onRestart }) {
+  const [showReview, setShowReview] = useState(false);
+  const result = calculateResult(answers, questions);
+
+  const stats = [
+    { icon: Trophy, label: 'Final Score', value: `${result.score} / ${examMeta.totalMarks}`, tone: 'primary' },
+    { icon: CheckCircle2, label: 'Correct', value: result.correct, tone: 'success' },
+    { icon: XCircle, label: 'Wrong', value: result.wrong, tone: 'danger' },
+    { icon: MinusCircle, label: 'Unattempted', value: result.unattempted, tone: 'neutral' },
+    { icon: Target, label: 'Accuracy', value: `${result.accuracy}%`, tone: 'purple' },
+  ];
+
+  return (
+    <main className="result-shell">
+      <section className="result-hero">
+        <div>
+          <span className="eyebrow">{testTitle} · Completed</span>
+          <h1>Result Summary</h1>
+          <p>{candidate.name || 'Candidate'} · Roll No. {candidate.roll || '—'}</p>
+        </div>
+        <div className="score-ring">
+          <strong>{result.percentage}%</strong>
+          <span>Overall</span>
+        </div>
+      </section>
+
+      <section className="stats-grid">
+        {stats.map(({ icon: Icon, label, value, tone }) => (
+          <div className={`stat-card ${tone}`} key={label}>
+            <Icon size={22} />
+            <span>{label}</span>
+            <strong>{value}</strong>
+          </div>
+        ))}
+      </section>
+
+      <section className="section-breakdown">
+        <h2>Section-wise Performance</h2>
+        <div className="breakdown-table">
+          <div className="breakdown-row breakdown-head">
+            <span>Section</span>
+            <span>Correct</span>
+            <span>Wrong</span>
+            <span>Unattempted</span>
+            <span>Score</span>
+          </div>
+          {result.bySection.map((s) => {
+            const sectionScore = Number((s.correct * examMeta.marksPerQuestion - s.wrong * examMeta.negativeMarking).toFixed(2));
+            return (
+              <div className="breakdown-row" key={s.name}>
+                <span className="breakdown-name">{s.name}</span>
+                <span className="pill success">{s.correct}</span>
+                <span className="pill danger">{s.wrong}</span>
+                <span className="pill neutral">{s.unattempted}</span>
+                <span className="breakdown-score">{sectionScore}</span>
+              </div>
+            );
+          })}
+        </div>
+      </section>
+
+      <section className="review-toggle-section">
+        <button className="btn outline lg" onClick={() => setShowReview((v) => !v)}>
+          <ListChecks size={18} /> {showReview ? 'Hide' : 'Review'} Answers
+          <ChevronDown size={16} className={showReview ? 'rotated' : ''} />
+        </button>
+
+        {showReview && (
+          <div className="review-list">
+            {questions.map((q, idx) => {
+              const given = answers[q.id];
+              const isCorrect = given === q.answer;
+              return (
+                <article className={`review-card ${!given ? 'unattempted' : isCorrect ? 'correct' : 'wrong'}`} key={q.id}>
+                  <div className="review-card-head">
+                    <span>Q{idx + 1} · {q.sectionName}</span>
+                    {!given ? (
+                      <span className="review-tag neutral">Unattempted</span>
+                    ) : isCorrect ? (
+                      <span className="review-tag success">Correct</span>
+                    ) : (
+                      <span className="review-tag danger">Wrong</span>
+                    )}
+                  </div>
+                  <p className="review-question">{q.question}</p>
+                  <div className="review-answers">
+                    <span>Your answer: <strong>{given || '—'}</strong></span>
+                    <span>Correct answer: <strong>{q.answer}</strong></span>
+                  </div>
+                </article>
+              );
+            })}
+          </div>
+        )}
+      </section>
+
+      <div className="result-actions">
+        <button className="btn primary lg" onClick={onRestart}>
+          <RefreshCcw size={18} /> Restart Test
+        </button>
+      </div>
+    </main>
+  );
+}
