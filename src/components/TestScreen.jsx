@@ -4,10 +4,6 @@ import {
 } from 'lucide-react';
 import { examMeta } from '../data/examData.js';
 import QuestionPalette, { getStatus } from './QuestionPalette.jsx';
-import RadialGauge from './RadialGauge.jsx';
-import MagneticButton from './MagneticButton.jsx';
-
-const TOTAL_SECONDS = examMeta.totalTimeMinutes * 60;
 
 function formatTime(totalSeconds) {
   const m = Math.floor(totalSeconds / 60).toString().padStart(2, '0');
@@ -24,9 +20,6 @@ export default function TestScreen({
   const answeredCount = Object.keys(answers).length;
   const progressPct = Math.round(((currentIndex + 1) / total) * 100);
   const isLow = timeLeft <= 5 * 60;
-  const isWarn = !isLow && timeLeft <= 15 * 60;
-  const timePct = Math.max(0, Math.min(100, (timeLeft / TOTAL_SECONDS) * 100));
-  const timerColors = isLow ? ['#fb7185', '#f43f5e'] : isWarn ? ['#fbbf24', '#fb923c'] : ['#10b981', '#38bdf8'];
 
   const goTo = (index) => {
     if (index < 0 || index >= total) return;
@@ -78,18 +71,11 @@ export default function TestScreen({
           <span>{answeredCount} / {total} answered</span>
         </div>
 
-        <div className="timer-cluster">
-          <div className="timer-ring-wrap">
-            <RadialGauge value={timePct} size={38} strokeWidth={4} colors={timerColors} />
-          </div>
-          <div className={`timer-pill ${isLow ? 'low' : isWarn ? 'warn' : ''}`}>
-            <Clock size={18} />
-            <span>{formatTime(timeLeft)}</span>
-          </div>
+        <div className={`timer-pill ${isLow ? 'low' : ''}`}>
+          <Clock size={18} />
+          <span>{formatTime(timeLeft)}</span>
         </div>
       </header>
-
-      <div className="test-bg-wash" aria-hidden="true" />
 
       <div className="test-body">
         <QuestionPalette
@@ -106,7 +92,7 @@ export default function TestScreen({
         {paletteOpen && <div className="palette-backdrop" onClick={() => setPaletteOpen(false)} />}
 
         <main className="question-panel">
-          <div className="question-card-main glass-card">
+          <div className="question-card-main">
             <div className="question-card-head">
               <span className="q-badge">Q{currentIndex + 1}</span>
               <span className="q-marks">+{examMeta.marksPerQuestion} / -{examMeta.negativeMarking}</span>
@@ -155,9 +141,9 @@ export default function TestScreen({
           </div>
 
           <div className="submit-bar">
-            <MagneticButton className="danger lg" onClick={onSubmit}>
+            <button className="btn danger lg" onClick={onSubmit}>
               <Send size={18} /> Submit Test
-            </MagneticButton>
+            </button>
           </div>
         </main>
       </div>

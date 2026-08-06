@@ -4,17 +4,6 @@ A premium, responsive React + Vite mock test dashboard for competitive examinati
 (WBCS / UPSC / SSC style), with a home screen, a full timed test-taking UI with a
 live question palette, and a detailed result & review screen.
 
-## Visual Identity
-
-A dark, glassmorphic theme (deep charcoal/midnight background, emerald/electric-blue/
-purple accents) with an animated particle field and drifting gradient orbs on the
-home and result screens, glass cards with glow borders, a magnetic-hover/ripple
-button component, animated count-up numbers, and an SVG radial gauge (used for the
-result score ring and a compact colour-shifting exam timer ring). The live
-test-taking screen intentionally keeps ambient motion calmer than the home/result
-screens — no drifting particles while a candidate is mid-exam — for readability
-over a 90-minute session.
-
 ## Features
 
 - **10 selectable full-length papers**: Mock Test 1 (Moderate to Difficult), Mock Test 2 (Easy to Moderate), and Mock Tests 3–10 (Moderate to Tough, each with Current Affairs drawn from the last ~12 months — CJI/VP/RBI Governor changes, the 2026 West Bengal Assembly election, Padma Awards & Nobel Prizes 2025-26, sports, defence, Union Budget 2026-27, and global rankings)
@@ -81,10 +70,6 @@ src/
     TestScreen.jsx         Timer, question view, controls
     QuestionPalette.jsx    Sidebar palette (1-120) with status tracking
     ResultScreen.jsx        Score summary, section breakdown, answer review
-    ParticleField.jsx       Canvas ambient particle/node background (hero, results)
-    MagneticButton.jsx      CTA wrapper: magnetic hover + click ripple
-    CountUp.jsx             Animated count-up number
-    RadialGauge.jsx         SVG glowing radial progress ring
   App.jsx                 Screen routing, selected test, and test state/timer
   main.jsx                App bootstrap
 ```
